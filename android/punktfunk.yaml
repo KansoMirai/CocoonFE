@@ -1,0 +1,16 @@
+name: Punktfunk
+
+cocoon:
+  icon: streaming
+  folder: wisteria
+
+scrape:
+  igdb: 6
+  launchbox: Windows
+  thegamesdb: 1
+
+players:
+  - name: Punktfunk
+    app: io.unom.punktfunk/.MainActivity
+    game: uri
+    files: [punktfunk]
