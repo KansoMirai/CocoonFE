@@ -2,6 +2,16 @@
   "schema": 1,
   "releases": [
     {
+      "version": "3.13",
+      "apk": "https://github.com/inssekt/CocoonFE/releases/download/beta-3.13/cocoon-beta-3-13.apk",
+      "size": 218536332,
+      "sha256": "5fc0a92cca6dc618ad8de8b32c59faebe08ed5b029cacbabe2c756865cb9c9e2",
+      "minSdk": 24,
+      "rollout": 100,
+      "banner": "https://raw.githubusercontent.com/KansoMirai/CocoonFE/main/banners/au-3-12.png",
+      "description": "Read the patch notes [here](https://github.com/KansoMirai/CocoonFE/releases/tag/beta-3.13)"
+    },
+    {
       "version": "3.12",
       "apk": "https://github.com/inssekt/CocoonFE/releases/download/beta-3.12/cocoon-312.apk",
       "size": 218509596,
