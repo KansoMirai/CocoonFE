@@ -43,7 +43,7 @@ players:
     app: dev.igawa6.edenduo/org.yuzu.yuzu_emu.activities.EmulationActivity
     action: android.nfc.action.TECH_DISCOVERED
     game: uri
-    files: [nro, nso, nca, xci, nsp]
+    files: [nro, nso, nca, xci, nsp, nsz, xcz]
 
   - name: Eden Nightly (Optimized)
     id: switch.com.mihoyo.yuanshen.nightly
