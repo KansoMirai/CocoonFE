@@ -131,3 +131,8 @@ players:
     flags: [clear-task, clear-top]
 
   - retroarch: [citra2018, citra_canary, citra]
+
+  - name: PokeDaisy
+    app: com.pokedaisy.app/.LaunchActivity
+    game: uri
+    files: [3ds, cci]
