@@ -23,13 +23,13 @@ players:
   - name: ARMSX2 (Refresh)
     app: com.armsx2/.MainActivity
     game: uri
-    files: [iso, chd, gz, mdf, bin, ciso, img, cso]
+    files: [iso, chd, gz, mdf, bin, ciso, img, cso, m3u]
     flags: [clear-task, clear-top]
 
   - name: ARMSX2 (Nightly)
     app: com.armsx2.nightly/com.armsx2.MainActivity
     game: uri
-    files: [iso, chd, gz, mdf, bin, ciso, img, cso]
+    files: [iso, chd, gz, mdf, bin, ciso, img, cso, m3u]
     flags: [clear-task, clear-top]
 
   - name: NetherSX2 Turnip
