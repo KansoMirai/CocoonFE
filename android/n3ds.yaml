@@ -44,6 +44,14 @@ players:
     flags: [clear-task, clear-top]
     resumes: no
 
+  - name: Azahar RF
+    id: 3ds.azaharrf
+    app: io.github.rfandango.azahar/org.citra.citra_emu.activities.EmulationActivity
+    game: uri
+    files: [3ds, app, cci, cxi, zcci, zcxi, cia, 3dsx, bcci, bcxi, bcia]
+    flags: [clear-task, clear-top]
+    resumes: no
+
   - name: Thread3D
     id: 3ds.thread3d
     app: org.thread3d.app/.LaunchActivity
