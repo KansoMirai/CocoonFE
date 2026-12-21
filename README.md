@@ -82,6 +82,8 @@ The setup wizard walks you through everything you need to get up and running.
 
 See the [Cocoon Wiki](https://cocoon-shell.com/wiki/) for setup guides. The complete platform list is available in the [android](android/) folder.
 
+The save rules Amber uses to sync emulator saves with RomM are in the [amber](amber/) folder.
+
 ## Resources
 
 - [Cocoon website](https://cocoon-shell.com/)
