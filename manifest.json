@@ -1,7 +1,18 @@
 {
   "format": 1,
-  "version": 10,
+  "version": 11,
   "file": "android.json",
-  "size": 592612,
-  "sha256": "88f997ae7cb5554c2a5510130a8389f3f0e5395c08542f2e94b23a057cfbf5ae"
+  "size": 592961,
+  "sha256": "c4d39bced3bef646393a09d4f5554f94a552843bdf3350d7b69e839d241c1cc4",
+  "amber": {
+    "save_rules": [
+      {
+        "format": 1,
+        "revision": 1,
+        "file": "amber/save_rules.yaml",
+        "size": 10287,
+        "sha256": "425e36e0c3e5885a3b09e3458776098093adda8388a02dbbfdf9442bdf6c5762"
+      }
+    ]
+  }
 }
