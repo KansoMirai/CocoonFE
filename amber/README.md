@@ -1,74 +1,163 @@
 # Amber save rules
 
-`save_rules.yaml` tells Amber, Cocoon's RomM pod, where each Android emulator keeps its saves and how to find them, so that Cocoon can sync them with RomM. Adding or fixing an emulator is a change to this file. How saves are packed is Sigil's job; this file only names Sigil's layout for each emulator.
+`save_rules.yaml` tells Amber where each emulator keeps its saves. Run `python3 tools/check.py` before opening a pull request. A merged change reaches Cocoon in about a day.
 
-## How a change reaches players
-
-1. Run `python3 tools/check.py` and fix what it reports. The same check runs on every pull request.
-2. Merge the change to main.
-3. The Publish platforms workflow publishes the file to the `catalogue` branch the next time it runs, once a day. Run the workflow by hand to publish it straight away. Each published change raises the file's `revision` in `manifest.json`.
-4. Cocoon looks for a new catalogue a few times a day and uses the new rules from then on.
-
-Cocoon reads the whole file or none of it: one entry it cannot read means the file is not used. The check catches the usual mistakes but not all of them.
-
-A new field, or a new value for a field such as `find:`, needs a Cocoon version that knows it. Released versions refuse a file with an emulator field or value they do not know, so add one only once that version is out.
-
-## Writing values
-
-Every value is read as text: `checked: true`, `settle: 3` and `value: "no"` are the words `true`, `3` and `no`. Quote paths, since a value that starts with `{` is otherwise read as a mapping. `""` is an empty value. Anchors and aliases are not allowed, and neither is a key written twice.
-
-## Top level
-
-- `format`: `1`. Cocoon reads only the format it was built for.
-- `folders`: names for folders used in paths. `data` is `{volume}/Android/data/{app}/files`, the launched app's own folder.
-- `platforms`: Cocoon's platform id (the name of its file in `android/`) and the name Sigil knows the platform by. A platform that is not listed has no save sync.
-- `emulators`: one entry per emulator. The key is the entry's id, used by `like:`.
+Every value is text. Put paths in quotes.
 
 ## Paths
 
-- `{volume}` is each storage volume in turn, internal storage first.
-- `{app}` is the package that was launched.
-- `{data}`, or any other name from `folders:`, is written out from `folders:`.
-- `{root}` is the save folder that was found. It may only start the path of a `settings:` or `profile:` file.
+| Written | Means |
+|---|---|
+| `{volume}` | Each storage volume in turn, internal storage first |
+| `{app}` | The package that was launched |
+| `{data}` | `{volume}/Android/data/{app}/files` |
+| `{root}` | The save folder that was found. Only in a `settings` or `profile` file |
 
-Every other path must start at `{volume}` once the names from `folders:` are written out, so `{data}/saves` is fine. No path may contain a `..` segment. `has:`, `keeps:` and `heartbeat:` are relative to the save root and do not start with `/`; `keeps:` and `heartbeat:` take no placeholders.
+A path starts with `{volume}` or `{data}` and has no `..` in it.
 
-## Emulator fields
+## Fields
 
-- `name`: shown to the player. Required.
-- `apps`: the Android packages the entry covers. Required. A package can be listed under one emulator only.
-- `like`: the id of another entry to copy first. Fields written in this entry replace the copied ones. `name`, `apps` and `checked` are never copied.
-- `layout`: Sigil's name for how the emulator stores saves. Either one name, or one per platform (`{ gc: dolphin_standalone, wii: dolphin_standalone }`), which also limits the entry to those platforms. `core` means the RetroArch core that runs the game decides, and needs `cores:`.
-- `find`: how the save folder is found.
-  - `folders` (the default): the first of `roots:` that is there.
-  - `retroarch`: read `retroarch.cfg` (the one the launch names, then those in `config:`), then fall back to `roots:`. Goes with `layout: core`.
-  - `beside_rom`: the folder the game file is in, unless one of `roots:` already holds this game's save.
-- `config`: where `retroarch.cfg` may be, in the order to try.
-- `roots`: folders to look in, best first. Each is a path, or `{ at: path, has: [names] }`. `has:` lists something only the emulator itself leaves there once it has run. Never use the saves folder for it, since a first pull makes that folder too, and do not rely on the folder merely being there: Android makes an empty `Android/data` folder for every app. Without `has:`, being there is enough. `find: folders` and `find: retroarch` need at least one root.
-- `fresh`: what a first pull may do when the emulator has not been opened on this device. `create` writes to the first root on internal storage, so put first the folder the emulator uses when left as it comes. `wait` (the default) does nothing until the emulator has made its own folder; use it only when saves cannot be placed before the emulator has run.
-- `pick`: which root wins when more than one is in use. `first` (the default), or `newest`, the root whose `has:` file changed last. `newest` needs `has:` on every root.
-- `mirror`: `true` for a `beside_rom` emulator that reads the save from beside the game on one device and from the first of `roots:` on another, with no setting Amber can read to tell which. Amber then keeps both copies the same. Needs `find: beside_rom` and at least one root.
-- `claim`: `session`, for an emulator that can keep every game's saves on one shared memory card whose saves carry no game id (Dreamcast, Saturn, Sega CD). A new save on the card belongs to the game whose session wrote it.
-- `settle`: seconds, from 1 to 30, for an emulator that writes its save piece by piece and pauses the game when the player leaves it (Flycast). A save written less than that long before the player left is held back until a later return to Cocoon or the end of the session.
-- `heartbeat`: files under the save root that the emulator rewrites in every session (PPSSPP rewrites `PSP/SYSTEM/.nomedia` at every game start). After a session that wrote none of them, the sync log says the emulator did not use the folder Amber found. Syncing carries on as before.
-- `cores`: RetroArch only.
-  - `same`: builds of one core that Sigil knows under a single name.
-  - `srm`: cores that keep a game's save as `<game file name>.srm` and nothing else. A core Sigil has its own layout for needs no line; a core in neither place is not synced.
-  - `off`: cores not synced under RetroArch.
-  - `folders`: the folder RetroArch sorts a core's saves into when "Sort saves into folders by core name" is on, which is the core's own name for itself.
-- `settings`: the emulator's settings file, or a list of them tried in order. Each has `file:` (an ini file) or `json:` (a file holding one JSON object), and some of:
-  - `options`: settings handed to Sigil, such as which memory card a slot uses.
-  - `must`: values that must hold for the saves to be where the rules say. Any other value means the saves were moved and the game is not synced.
-  - `needs`: the same shape as `must`, for settings Amber cannot sync with. The player is asked to change them.
-  - `under`: for `json:`, the object the keys are in (`global`, or `a.b` for one deeper).
-  - `folder`: a setting that names the save folder, `{ section:, key:, name: }`, or `{ section:, key:, is: root }` when it names the root itself.
-  - `unset`: what an option counts as when the file leaves it out, by app version: `{ up_to: "2.6", value: "no" }`, or a list of them with the oldest first.
+| Field | Set it to |
+|---|---|
+| `name` | The emulator's name as players see it |
+| `apps` | Its Android packages. A package can be in one entry only |
+| `like` | The id of another entry, to copy its fields. `name`, `apps` and `checked` are not copied |
+| `layout` | Sigil's layout for each platform, `{ nds: melonds }`. The entry then covers those platforms only. `core` for RetroArch |
+| `find` | `folders`: use the first of `roots` that exists. This is the default. `beside_rom`: use the folder the game is in. `retroarch`: read `retroarch.cfg` |
+| `roots` | Folders to look in, best first. A path, or `{ at: path, has: name }` |
+| `fresh` | `create`: the first download may make the first root. `wait`: do nothing until the emulator has made its own folder. This is the default |
+| `pick` | `first`, the default, or `newest`: of the roots that exist, the one whose `has` file changed last |
+| `mirror` | `true` with `find: beside_rom`: keep the save beside the game and the one in the first root the same |
+| `claim` | `session`: a new save on a shared memory card belongs to the game that was running |
+| `settle` | Seconds, 1 to 30. A save written this soon before the player left is uploaded later |
+| `heartbeat` | Files the emulator rewrites in every session |
+| `keeps` | Files a download never deletes. `*` is part of a name, `**` is any folders |
+| `settings` | The emulator's settings file |
+| `profile` | `{ file, section, key }`: where the emulator notes its active user |
+| `config` | RetroArch only. Where `retroarch.cfg` may be |
+| `cores` | RetroArch only |
+| `checked` | `true` once someone has watched the emulator load a save Amber downloaded. Say the device, emulator version and date in the commit |
 
-  The `aethersx2`, `armsx2`, `duckstation` and `flycast` entries show each of these in use.
-- `profile`: `{ file:, section:, key: }`, where the emulator notes its active user profile (the Switch emulators).
-- `keeps`: files of the emulator's own beside its saves that a pull never removes when the save coming in has none of them. Patterns from the save root: `*` is any part of one name, `**` any number of folders.
-- `checked`: see below.
+An entry without `checked: true` syncs only for players who turn on "Sync unchecked emulators".
 
-## checked
+## Examples
 
-Set `checked: true` only once someone has watched the emulator load a save Amber wrote, on a real device. Entries without it sync only for players who turn on "Sync unchecked emulators". Put the device, the emulator's version and the date in the commit message.
+### One folder
+
+```yaml
+pizzaboy_ds:
+  name: Pizza Boy Double Slice
+  apps: [com.pizzaemulators.pbds]
+  checked: true
+  layout: { nds: melonds }
+  roots:
+    - "{data}/save"
+  fresh: create
+```
+
+Pizza Boy keeps each save as `<game>.sav` in `Android/data/com.pizzaemulators.pbds/files/save`, which is `{data}/save`. `melonds` is Sigil's layout for a DS save file. `fresh: create` is safe because the emulator uses that folder without being told to.
+
+### Several possible folders
+
+```yaml
+dolphin:
+  layout: { gc: dolphin_standalone, wii: dolphin_standalone, wiiware: dolphin_standalone }
+  roots:
+    - { at: "{data}", has: Config }
+    - { at: "{volume}/dolphin-emu", has: Config }
+    - { at: "{volume}/mmjr", has: Config }
+  fresh: create
+```
+
+Dolphin and its forks use different folders. Android makes an empty `Android/data` folder for every app, so a folder being there proves nothing. `has: Config` names a folder Dolphin makes when it runs, and the first root that has it is used. Never name the saves folder in `has`, because a download makes that folder too.
+
+### Saves beside the game
+
+```yaml
+melonds:
+  layout: { nds: melonds, ndsi: melonds }
+  find: beside_rom
+  mirror: true
+  roots:
+    - "{data}/saves"
+    - "{volume}/melonDS/saves"
+  fresh: create
+```
+
+melonDS saves next to the game file, or in its own folder, and no setting Amber can read says which. `mirror: true` keeps both copies the same, so the emulator finds the save either way.
+
+### Copying an entry
+
+```yaml
+thread3d:
+  like: azahar
+  name: Thread3D
+  apps: [org.thread3d.app]
+  checked: true
+  roots:
+    - { at: "{volume}/Thread3D", has: [nand, sysdata] }
+    - { at: "{data}", has: [nand, sysdata] }
+```
+
+Thread3D stores saves the way Azahar does, in other folders. `like: azahar` copies the layout and the rest, and `roots` replaces Azahar's.
+
+### Reading the emulator's settings
+
+```yaml
+duckstation:
+  layout: { psx: duckstation }
+  roots:
+    - { at: "{data}", has: settings.ini }
+    - { at: "{volume}/duckstation", has: settings.ini }
+  pick: newest
+  settings:
+    file: "{root}/settings.ini"
+    options: { MemoryCards: [Card1Type, Card2Type] }
+    must:
+      MemoryCards:
+        Card1Path: [""]
+        Card2Path: [""]
+    needs:
+      MemoryCards:
+        Card1Type: [PerGameTitle, PerGame, PerGameFileTitle, Shared]
+    folder: { section: MemoryCards, key: Directory, name: memcards }
+```
+
+| In `settings` | Set it to |
+|---|---|
+| `file` or `json` | The ini file, or a file holding one JSON object. A list of settings is tried in order |
+| `under` | For `json`: the object the keys are in |
+| `options` | Settings handed to Sigil, by section. Here, which kind of card each slot uses |
+| `must` | Values a setting has to have. Any other value means the saves were moved, and the game is not synced |
+| `needs` | Values a setting has to have for Amber to work. With any other value the player is asked to change it |
+| `folder` | A setting that names the save folder. `name` is the folder used when the setting is empty. `is: root` when the setting names the root itself |
+| `unset` | What an option counts as when the file leaves it out, by app version: `{ up_to: "2.6", value: "no" }` |
+
+DuckStation can run from two folders, so `pick: newest` takes the one whose `settings.ini` changed last. The card paths must be empty, because a card with its own path is not in the save folder. `Card1Type` has to be a kind with a card to sync.
+
+### RetroArch cores
+
+```yaml
+cores:
+  same:
+    mupen64plus_next_gles3: mupen64plus_next
+  srm:
+    - mgba
+  off:
+    - dolphin
+  folders:
+    mgba: mGBA
+```
+
+| In `cores` | Set it to |
+|---|---|
+| `same` | A build of a core, and the name Sigil knows that core by |
+| `srm` | Cores that keep a save as `<game file name>.srm` and nothing else |
+| `off` | Cores that are not synced under RetroArch |
+| `folders` | The folder RetroArch sorts a core's saves into when it sorts by core name |
+
+A core Sigil has its own layout for needs no line. A core in neither `srm` nor Sigil's list is not synced.
+
+## New fields
+
+A field or value that is not on this page needs a Cocoon release that knows it. Older versions refuse a file that has one.
