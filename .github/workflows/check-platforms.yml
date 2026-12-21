@@ -4,12 +4,14 @@ on:
   pull_request:
     paths:
       - "android/**"
+      - "amber/**"
       - "tools/**"
       - ".github/workflows/check-platforms.yml"
   push:
     branches: [main]
     paths:
       - "android/**"
+      - "amber/**"
       - "tools/**"
       - ".github/workflows/check-platforms.yml"
 

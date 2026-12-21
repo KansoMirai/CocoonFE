@@ -15,6 +15,19 @@ def check(node, where)
   end
 end
 
+# Every value as text, the way Cocoon reads the save rules: no, on and 3 stay "no", "on" and "3".
+def text(node)
+  case node
+  when Psych::Nodes::Mapping
+    node.children.each_slice(2).map { |key, value| [text(key), text(value)] }.to_h
+  when Psych::Nodes::Sequence
+    node.children.map { |value| text(value) }
+  when Psych::Nodes::Scalar
+    node.plain && node.value.empty? ? nil : node.value
+  end
+end
+
+as_text = ARGV.delete("--text")
 out = {}
 ARGV.each do |path|
   name = File.basename(path, ".yaml")
@@ -22,7 +35,7 @@ ARGV.each do |path|
     text = File.read(path, encoding: "UTF-8")
     tree = Psych.parse(text)
     check(tree.root, name) if tree
-    out[name] = YAML.safe_load(text, permitted_classes: [], aliases: false)
+    out[name] = as_text ? (tree && text(tree.root)) : YAML.safe_load(text, permitted_classes: [], aliases: false)
   rescue StandardError => e
     warn "#{name}: #{e.message}"
     exit 1

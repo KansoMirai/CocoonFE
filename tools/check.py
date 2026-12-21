@@ -1,4 +1,4 @@
-"""Checks the platform files.
+"""Checks the platform files and Amber's save rules.
 
     python3 tools/check.py [--previous android.json]
 
@@ -13,7 +13,8 @@ import shutil
 import subprocess
 import sys
 
-from platforms import TOOLS, build, load, problems
+import save_rules
+from platforms import ROOT, TOOLS, build, load, problems
 
 
 def java():
@@ -108,9 +109,18 @@ def main():
             more, changes = compare(json.load(open(args.previous)), catalogue, docs)
             found += more
 
+    rules = []
+    for path in save_rules.FILES:
+        more = save_rules.problems(os.path.join(ROOT, path))
+        found += more
+        if not more:
+            rules.append((path, save_rules.read(os.path.join(ROOT, path))[1]))
+
     if catalogue:
         players = sum(len(p["players"]) for p in catalogue["platforms"])
         print(f"{len(catalogue['platforms'])} platforms, {players} players.")
+    for path, doc in rules:
+        print(f"{path}: save rules for {len(doc['emulators'])} emulators on {len(doc['platforms'])} platforms.")
     if changes:
         print("\nChanges from the published catalogue:")
         print("\n".join(f"- {c}" for c in changes))
