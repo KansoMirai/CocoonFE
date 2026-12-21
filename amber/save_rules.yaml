@@ -1,0 +1,390 @@
+format: 1
+
+folders:
+  data: "{volume}/Android/data/{app}/files"
+
+platforms:
+  psx: psx
+  ps2: ps2
+  psp: psp
+  pspminis: psp
+  psvita: psvita
+  gb: gb
+  gbc: gbc
+  gba: gba
+  nes: nes
+  fds: fds
+  snes: snes
+  n64: n64
+  nds: nds
+  ndsi: nds
+  n3ds: 3ds
+  gc: gamecube
+  wii: wii
+  wiiware: wii
+  switch: switch
+  genesis: genesis
+  sega32x: 32x
+  mastersystem: sms
+  gamegear: gamegear
+  segacd: segacd
+  saturn: saturn
+  dreamcast: dreamcast
+  tg16: pce
+  supergrafx: pce
+  ngp: ngp
+  ngpc: ngp
+  wonderswan: wonderswan
+  wonderswancolor: wonderswan
+  atarilynx: lynx
+  pokemini: pokemini
+
+emulators:
+  retroarch:
+    name: RetroArch
+    apps: [com.retroarch.aarch64, com.retroarch.ra32, com.retroarch]
+    layout: core
+    find: retroarch
+    config:
+      - "{data}/retroarch.cfg"
+      - "{volume}/RetroArch/retroarch.cfg"
+      - "{volume}/RetroArch/config/retroarch.cfg"
+      - "{volume}/Android/media/{app}/RetroArch/retroarch.cfg"
+      - "{volume}/Android/media/{app}/RetroArch/config/retroarch.cfg"
+      - "{data}/config/retroarch.cfg"
+    roots:
+      - "{volume}/RetroArch/saves"
+      - "{data}/saves"
+    fresh: create
+    cores:
+      same:
+        mupen64plus_next_gles2: mupen64plus_next
+        mupen64plus_next_gles3: mupen64plus_next
+        genesis_plus_gx_wide: genesis_plus_gx
+      off:
+        - dolphin
+        - citra
+        - citra2018
+        - citra_canary
+        - ppsspp
+        - pcsx2
+        - play
+        - flycast
+      srm:
+        - snes9x
+        - snes9x2002
+        - snes9x2005
+        - snes9x2005_plus
+        - snes9x2010
+        - mednafen_snes
+        - mednafen_supafaust
+        - mgba
+        - gambatte
+        - sameboy
+        - gearboy
+        - tgbdual
+        - mednafen_gba
+        - vbam
+        - fceumm
+        - mesen
+        - quicknes
+        - picodrive
+        - smsplus
+        - gearsystem
+        - mednafen_pce
+        - mednafen_pce_fast
+        - mednafen_supergrafx
+        - mednafen_wswan
+        - race
+      folders:
+        bsnes: bsnes
+        desmume: DeSmuME
+        dosbox_pure: DOSBox-pure
+        fbneo: FinalBurn Neo
+        fceumm: FCEUmm
+        gambatte: Gambatte
+        gearboy: Gearboy
+        gearsystem: Gearsystem
+        genesis_plus_gx: Genesis Plus GX
+        gpsp: gpSP
+        handy: Handy
+        kronos: Kronos
+        mame2003_plus: MAME 2003-Plus
+        mednafen_gba: Beetle GBA
+        mednafen_ngp: Beetle NeoPop
+        mednafen_pce: Beetle PCE
+        mednafen_pce_fast: Beetle PCE Fast
+        mednafen_psx: Beetle PSX
+        mednafen_psx_hw: Beetle PSX HW
+        mednafen_saturn: Beetle Saturn
+        mednafen_supafaust: Beetle Supafaust
+        mednafen_supergrafx: Beetle SuperGrafx
+        mednafen_wswan: Beetle WonderSwan
+        melonds: melonDS
+        mesen: Mesen
+        mgba: mGBA
+        mupen64plus_next: Mupen64Plus-Next
+        nestopia: Nestopia
+        opera: Opera
+        parallel_n64: ParaLLEl N64
+        pcsx_rearmed: PCSX-ReARMed
+        picodrive: PicoDrive
+        pokemini: PokeMini
+        quicknes: QuickNES
+        same_cdi: SAME_CDI
+        sameboy: SameBoy
+        snes9x: Snes9x
+        snes9x2002: Snes9x 2002
+        snes9x2005: Snes9x 2005
+        snes9x2005_plus: Snes9x 2005 Plus
+        snes9x2010: Snes9x 2010
+        swanstation: SwanStation
+        vba_next: VBA Next
+        yabasanshiro: YabaSanshiro
+        yabause: Yabause
+
+  azahar:
+    name: Azahar
+    apps:
+      - org.azahar_emu.azahar
+      - org.azahar_emu.azahar.debug
+      - io.github.azahar_emu.azahar
+      - io.github.azahar_emu.azahar.debug
+    layout: { n3ds: azahar }
+    roots:
+      - { at: "{volume}/Azahar", has: [nand, sysdata] }
+      - { at: "{volume}/azahar-emu", has: [nand, sysdata] }
+      - { at: "{data}", has: [nand, sysdata] }
+    fresh: create
+    keeps: ["sdmc/**/title/*/*/data/*.metadata"]
+
+  lime3ds:
+    like: azahar
+    name: Lime3DS
+    apps: [io.github.lime3ds.android]
+    layout: { n3ds: lime3ds }
+    roots:
+      - { at: "{volume}/Lime3DS", has: [nand, sysdata] }
+      - { at: "{volume}/lime3ds-emu", has: [nand, sysdata] }
+      - { at: "{data}", has: [nand, sysdata] }
+
+  thread3d:
+    like: azahar
+    name: Thread3D
+    apps: [org.thread3d.app]
+    checked: true
+    roots:
+      - { at: "{volume}/Thread3D", has: [nand, sysdata] }
+      - { at: "{data}", has: [nand, sysdata] }
+
+  citra:
+    like: azahar
+    name: Citra
+    apps: [org.citra.citra_emu, org.citra.citra_emu.canary]
+    layout: { n3ds: citra }
+    roots:
+      - { at: "{volume}/citra-emu", has: [nand, sysdata] }
+      - { at: "{data}", has: [nand, sysdata] }
+
+  citra_mmj:
+    like: citra
+    name: Citra MMJ
+    apps: [org.citra.emu]
+    roots:
+      - { at: "{volume}/citra-emu", has: [nand, sysdata] }
+      - { at: "{data}/citra-emu", has: [nand, sysdata] }
+      - { at: "{data}", has: [nand, sysdata] }
+
+  mandarine:
+    like: citra
+    name: Mandarine
+    apps: [io.github.mandarine3ds.mandarine, io.github.ptyfyre.mandarine.neo]
+    roots:
+      - { at: "{volume}/Mandarine", has: [nand, sysdata] }
+      - { at: "{volume}/citra-emu", has: [nand, sysdata] }
+      - { at: "{data}", has: [nand, sysdata] }
+
+  borked3ds:
+    like: citra
+    name: Borked3DS
+    apps: [io.github.borked3ds.android]
+    roots:
+      - { at: "{data}", has: [nand, sysdata] }
+
+  dolphin:
+    name: Dolphin
+    apps:
+      - org.dolphinemu.dolphinemu
+      - org.dolphinemu.dolphinemu.debug
+      - org.dolphinemu.handheld
+      - org.dolphinemu.mmjr
+      - org.dolphinemu.mmjr3
+      - org.mm.j
+      - org.mm.jr
+      - com.joeyos.dolphinemu
+    layout: { gc: dolphin_standalone, wii: dolphin_standalone, wiiware: dolphin_standalone }
+    roots:
+      - { at: "{data}", has: Config }
+      - { at: "{volume}/dolphin-emu", has: Config }
+      - { at: "{volume}/mmjr", has: Config }
+      - { at: "{volume}/mmjr2-vbi", has: Config }
+      - { at: "{volume}/dolphin-mmjr", has: Config }
+    fresh: create
+
+  ppsspp:
+    name: PPSSPP
+    apps: [org.ppsspp.ppsspp, org.ppsspp.ppssppgold, org.ppsspp.ppsspplegacy, org.ppsspp.ppssppduo]
+    layout: { psp: ppsspp_standalone, pspminis: ppsspp_standalone }
+    roots:
+      - { at: "{data}", has: [PSP/SYSTEM/ppsspp.ini, PSP/SYSTEM] }
+      - { at: "{volume}", has: [PSP/SYSTEM/ppsspp.ini, PSP/SYSTEM] }
+    pick: newest
+    fresh: create
+    heartbeat: [PSP/SYSTEM/.nomedia, PSP/SYSTEM/ppsspp.ini]
+
+  aethersx2:
+    name: AetherSX2 and NetherSX2
+    apps: [xyz.aethersx2.android, xyz.aethersx2.custom, xyz.aethersx2.tturnip]
+    layout: { ps2: pcsx2_standalone }
+    roots:
+      - { at: "{data}", has: [PCSX2-Android.ini, memcards] }
+    pick: newest
+    settings:
+      file: "{root}/PCSX2-Android.ini"
+      options: { MemoryCards: [Slot1_Filename, Slot2_Filename] }
+      must: { Folders: { MemoryCards: memcards } }
+    fresh: create
+
+  armsx2:
+    like: aethersx2
+    name: ARMSX2
+    apps: [com.armsx2, com.armsx2.nightly, come.nanodata.armsx2]
+    settings:
+      - file: "{root}/PCSX2-Android.ini"
+        options: { MemoryCards: [Slot1_Filename, Slot2_Filename] }
+        must: { Folders: { MemoryCards: memcards } }
+      - json: "{root}/armsx2-settings.json"
+        under: global
+        options: { memoryCardSlot1Filename: Slot1_Filename, memoryCardSlot2Filename: Slot2_Filename }
+
+  pcsx2:
+    like: aethersx2
+    name: PCSX2
+    apps: [net.pcsx2.emulator]
+
+  duckstation:
+    name: DuckStation
+    apps: [com.github.stenzek.duckstation]
+    layout: { psx: duckstation }
+    roots:
+      - { at: "{data}", has: settings.ini }
+      - { at: "{volume}/duckstation", has: settings.ini }
+    pick: newest
+    settings:
+      file: "{root}/settings.ini"
+      options: { MemoryCards: [Card1Type, Card2Type] }
+      must:
+        MemoryCards:
+          Card1Path: [""]
+          Card2Path: [""]
+      needs:
+        MemoryCards:
+          Card1Type: [PerGameTitle, PerGame, PerGameFileTitle, Shared]
+        Main:
+          LoadDevicesFromSaveStates: "false"
+      folder: { section: MemoryCards, key: Directory, name: memcards }
+    fresh: create
+
+  melonds:
+    name: melonDS
+    apps:
+      - me.magnum.melonds
+      - me.magnum.melonds.dev
+      - me.magnum.melonds.nightly
+      - me.magnum.melondualds
+    layout: { nds: melonds, ndsi: melonds }
+    find: beside_rom
+    mirror: true
+    roots:
+      - "{data}/saves"
+      - "{volume}/melonDS/saves"
+    fresh: create
+
+  pizzaboy_ds:
+    name: Pizza Boy Double Slice
+    apps: [com.pizzaemulators.pbds]
+    checked: true
+    layout: { nds: melonds }
+    roots:
+      - "{data}/save"
+    fresh: create
+
+  eden:
+    name: Eden
+    apps:
+      - dev.eden.eden_emulator
+      - dev.eden.eden_emulator.nightly
+      - dev.legacy.eden_emulator
+      - dev.legacy.eden_emulator.nightly
+    layout: { switch: eden }
+    roots:
+      - { at: "{data}", has: nand }
+    profile: { file: "{root}/config/config.ini", section: System, key: current_user }
+    fresh: create
+
+  citron:
+    like: eden
+    name: Citron
+    apps: [org.citron.citron_emu, org.citron.emu]
+    layout: { switch: citron }
+
+  sudachi:
+    like: eden
+    name: Sudachi
+    apps: [org.sudachi.sudachi_emu, org.sudachi.sudachi_emu.ea]
+    layout: { switch: sudachi }
+
+  yuzu:
+    like: eden
+    name: yuzu
+    apps: [org.yuzu.yuzu_emu, org.yuzu.yuzu_emu.ea]
+    layout: { switch: yuzu }
+
+  vita3k:
+    name: Vita3K
+    apps: [org.vita3k.emulator, org.vita3k.emulator.ikhoeyZX, org.vita3kplus.emulator]
+    layout: { psvita: vita3k }
+    roots:
+      - { at: "{data}/VITA", has: ux0 }
+      - { at: "{data}/vita", has: ux0 }
+      - { at: "{data}", has: ux0 }
+    fresh: create
+
+  m64plus_fz:
+    name: M64Plus FZ
+    apps:
+      - org.mupen64plusae.v3.fzurita
+      - org.mupen64plusae.v3.fzurita.pro
+      - org.mupen64plusae.v3.alpha
+      - com.m64.fx.plus.emulate
+    layout: { n64: m64plus_fz }
+    roots:
+      - { at: "{data}", has: GameData }
+    fresh: wait
+
+  flycast:
+    name: Flycast
+    apps: [com.flycast.emulator]
+    layout: { dreamcast: flycast_standalone }
+    roots:
+      - "{data}/data"
+      - "{volume}/Flycast/data"
+    settings:
+      file: "{data}/emu.cfg"
+      options: { "*": [PerGameVmu] }
+      folder: { section: config, key: Dreamcast.VMUPath, is: root }
+      unset:
+        PerGameVmu: { up_to: "2.6", value: "no" }
+    claim: session
+    fresh: create
+    settle: 3
