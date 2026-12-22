@@ -319,6 +319,15 @@ emulators:
       - "{data}/save"
     fresh: create
 
+  pokedaisy:
+    name: PokeDaisy
+    apps: [com.pokedaisy.app]
+    layout: { gb: mgba_standalone, gbc: mgba_standalone, gba: mgba_standalone }
+    roots:
+      - "{data}/saves"
+      - "{volume}/PokeDaisy/saves"
+    fresh: create
+
   eden:
     name: Eden
     apps:
