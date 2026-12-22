@@ -8,10 +8,10 @@
     "save_rules": [
       {
         "format": 1,
-        "revision": 1,
+        "revision": 2,
         "file": "amber/save_rules.yaml",
-        "size": 10287,
-        "sha256": "425e36e0c3e5885a3b09e3458776098093adda8388a02dbbfdf9442bdf6c5762"
+        "size": 10925,
+        "sha256": "2d6987037755d426f200890ea7d125f69174a43217b014dca28c4a53f2a4c36a"
       }
     ]
   }
