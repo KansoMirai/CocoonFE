@@ -319,6 +319,24 @@ emulators:
       - "{data}/save"
     fresh: create
 
+  pizzaboy_c_pro:
+    name: Pizza Boy C Pro
+    apps: [it.dbtecno.pizzaboypro]
+    checked: false
+    layout: { gb: mgba_standalone, gbc: mgba_standalone }
+    roots:
+      - "{data}/pizzaboy/save"
+    fresh: create
+
+  pizzaboy_a_pro:
+    name: Pizza Boy A Pro
+    apps: [it.dbtecno.pizzaboygbapro]
+    checked: false
+    layout: { gba: mgba_standalone }
+    roots:
+      - "{data}/save"
+    fresh: create
+
   pokedaisy:
     name: PokeDaisy
     apps: [com.pokedaisy.app]
