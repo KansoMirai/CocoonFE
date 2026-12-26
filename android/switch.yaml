@@ -134,4 +134,4 @@ players:
     id: switch.dev.nxnative.android.peanuts
     app: dev.nxnative.android.peanuts/dev.peanuts.launch.LaunchActivity
     game: { extra: game, as: path }
-    files: [nutshell]
+    files: [nutshell, nup]
