@@ -1,9 +1,9 @@
 {
   "format": 1,
-  "version": 11,
+  "version": 12,
   "file": "android.json",
-  "size": 592961,
-  "sha256": "c4d39bced3bef646393a09d4f5554f94a552843bdf3350d7b69e839d241c1cc4",
+  "size": 593190,
+  "sha256": "be229c457df5bd4e970e15db9d2465ac025b8a85f2ac856fff2f84c6b4e6a2fb",
   "amber": {
     "save_rules": [
       {
