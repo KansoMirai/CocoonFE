@@ -55,7 +55,7 @@ players:
     game: uri
     files: [gba, zip]
 
-  - retroarch: [mgba, vba_next, vbam, mednafen_gba, meteor, gpsp, mesen2]
+  - retroarch: [mgba, vba_next, vbam, mednafen_gba, meteor, gpsp, mesen2, gba_ds]
     builds: [ra64]
   - retroarch: [vba_next, vbam, mgba, mednafen_gba, meteor, gpsp, mesen2]
     builds: [ra32]

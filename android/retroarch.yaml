@@ -73,6 +73,7 @@ cores:
   frodo: [d64, lnx, p00, t64, x64, zip]
   fuse: [dsk, rzx, scl, tap, trd, tzx, z80, zip, 7z]
   gambatte: [dmg, gb, gbc, zip, 7z]
+  gba_ds: { builds: [ra64], files: [gba, zip, 7z] }
   gearboy: [cgb, dmg, gb, gbc, sgb, zip, 7z]
   gearcoleco: [col, cv, bin, rom, zip]
   gearsystem: [sms, gg, sg, bin, rom, 7z, zip]

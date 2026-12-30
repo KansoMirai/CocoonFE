@@ -27,3 +27,9 @@ players:
     game: uri
     files: [wua, wuhb, wud, wux, rpx]
     flags: [clear-task, clear-top]
+
+  - name: WatermelonU
+    app: info.cemu.cemu.watermelonu/info.cemu.cemu.emulation.EmulationActivity
+    game: uri
+    files: [wua, wux, rpx, wuhb, wud]
+    flags: [clear-task, clear-top]
