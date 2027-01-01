@@ -19,3 +19,8 @@ players:
     extras:
       UUID: "{tags.moonlight_uuid}"
       AppId: "{tags.moonlight_id}"
+
+  - name: Nightjar
+    app: com.butterpollo.client/com.limelight.ShortcutTrampoline
+    game: uri
+    files: [art]
