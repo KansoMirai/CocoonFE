@@ -20,3 +20,8 @@ retroarch:
 
 players:
   - retroarch: [gw, mamemess]
+
+  - name: Beep & Watch
+    app: app.beepwatch/.GwActivity
+    game: uri
+    files: [zip]
