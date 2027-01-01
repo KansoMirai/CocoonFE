@@ -1,0 +1,16 @@
+name: GeForce NOW
+
+cocoon:
+  icon: streaming
+  folder: mint
+
+scrape:
+  igdb: 6
+  launchbox: Windows
+  thegamesdb: 1
+
+players:
+  - name: OpenNOW
+    app: com.opencloudgaming.opennow/.MainActivity
+    game: uri
+    files: [gfn]
