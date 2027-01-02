@@ -22,3 +22,22 @@ players:
     files: [lnx, lyx, o, zip, 7z]
 
   - retroarch: [mednafen_lynx, handy, holani]
+
+  - name: slot.
+    app: fyi.slot.konkr/.PlayActivity
+    game: uri
+    files: [lnx, lyx, zip]
+
+  - name: slot. (Handy)
+    id: lynx.fyi.slot.konkr.handy
+    app: fyi.slot.konkr/.PlayActivity
+    game: uri
+    files: [lnx, lyx, zip]
+    extras: { core: handy }
+
+  - name: slot. (Beetle Lynx)
+    id: lynx.fyi.slot.konkr.mednafen_lynx
+    app: fyi.slot.konkr/.PlayActivity
+    game: uri
+    files: [lnx, lyx, zip]
+    extras: { core: mednafen_lynx }

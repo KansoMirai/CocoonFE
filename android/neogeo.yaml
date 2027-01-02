@@ -27,3 +27,8 @@ players:
     files: [zip, 7z]
 
   - retroarch: [fbneo, fbalpha2012, geolith]
+
+  - name: slot.
+    app: fyi.slot.konkr/.PlayActivity
+    game: uri
+    files: [neo, zip]

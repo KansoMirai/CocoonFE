@@ -77,3 +77,29 @@ players:
     game: uri
     files: [gba, zip, 7z]
     flags: [clear-task, clear-top]
+
+  - name: slot.
+    app: fyi.slot.konkr/.PlayActivity
+    game: uri
+    files: [gba, zip]
+
+  - name: slot. (mGBA)
+    id: gba.fyi.slot.konkr.mgba
+    app: fyi.slot.konkr/.PlayActivity
+    game: uri
+    files: [gba, zip]
+    extras: { core: mgba }
+
+  - name: slot. (gpSP)
+    id: gba.fyi.slot.konkr.gpsp
+    app: fyi.slot.konkr/.PlayActivity
+    game: uri
+    files: [gba, zip]
+    extras: { core: gpsp }
+
+  - name: slot. (PokeDaisy)
+    id: gba.fyi.slot.konkr.pokedaisy
+    app: fyi.slot.konkr/.PlayActivity
+    game: uri
+    files: [gba, zip]
+    extras: { core: pokedaisy }

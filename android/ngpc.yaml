@@ -19,3 +19,22 @@ players:
     files: [zip, ngp, ngc, 7z]
 
   - retroarch: [mednafen_ngp, race]
+
+  - name: slot.
+    app: fyi.slot.konkr/.PlayActivity
+    game: uri
+    files: [ngc, ngpc, ngp, zip]
+
+  - name: slot. (Beetle NeoPop)
+    id: ngpc.fyi.slot.konkr.mednafen_ngp
+    app: fyi.slot.konkr/.PlayActivity
+    game: uri
+    files: [ngc, ngpc, ngp, zip]
+    extras: { core: mednafen_ngp }
+
+  - name: slot. (RACE)
+    id: ngpc.fyi.slot.konkr.race
+    app: fyi.slot.konkr/.PlayActivity
+    game: uri
+    files: [ngc, ngpc, ngp, zip]
+    extras: { core: race }

@@ -28,3 +28,22 @@ players:
     flags: [clear-task, clear-top]
 
   - retroarch: [genesis_plus_gx, genesis_plus_gx_wide, smsplus, picodrive, gearsystem, mesen2]
+
+  - name: slot.
+    app: fyi.slot.konkr/.PlayActivity
+    game: uri
+    files: [sms, zip]
+
+  - name: slot. (Genesis Plus GX)
+    id: master.fyi.slot.konkr.genesis_plus_gx
+    app: fyi.slot.konkr/.PlayActivity
+    game: uri
+    files: [sms, zip]
+    extras: { core: genesis_plus_gx }
+
+  - name: slot. (Gearsystem)
+    id: master.fyi.slot.konkr.gearsystem
+    app: fyi.slot.konkr/.PlayActivity
+    game: uri
+    files: [sms, zip]
+    extras: { core: gearsystem }

@@ -36,3 +36,22 @@ players:
     files: [p8, png]
 
   - retroarch: [fake08, retro8]
+
+  - name: slot.
+    app: fyi.slot.konkr/.PlayActivity
+    game: uri
+    files: [p8, png]
+
+  - name: slot. (FAKE-08)
+    id: pico8.fyi.slot.konkr.fake08
+    app: fyi.slot.konkr/.PlayActivity
+    game: uri
+    files: [p8, png]
+    extras: { core: fake08 }
+
+  - name: slot. (your PICO-8)
+    id: pico8.fyi.slot.konkr.pico8
+    app: fyi.slot.konkr/.PlayActivity
+    game: uri
+    files: [p8, png]
+    extras: { core: pico8 }

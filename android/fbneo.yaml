@@ -20,3 +20,8 @@ retroarch:
 players:
   - retroarch: fbneo
   - retroarch: fbalpha2012
+
+  - name: slot.
+    app: fyi.slot.konkr/.PlayActivity
+    game: uri
+    files: [zip]

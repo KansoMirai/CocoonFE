@@ -70,3 +70,29 @@ players:
     app: com.pokedaisy.app/.LaunchActivity
     game: uri
     files: [gb, gbc, zip, 7z]
+
+  - name: slot.
+    app: fyi.slot.konkr/.PlayActivity
+    game: uri
+    files: [gb, gbc, zip]
+
+  - name: slot. (mGBA)
+    id: gb.fyi.slot.konkr.mgba
+    app: fyi.slot.konkr/.PlayActivity
+    game: uri
+    files: [gb, gbc, zip]
+    extras: { core: mgba }
+
+  - name: slot. (Gambatte)
+    id: gb.fyi.slot.konkr.gambatte
+    app: fyi.slot.konkr/.PlayActivity
+    game: uri
+    files: [gb, gbc, zip]
+    extras: { core: gambatte }
+
+  - name: slot. (PokeDaisy)
+    id: gb.fyi.slot.konkr.pokedaisy
+    app: fyi.slot.konkr/.PlayActivity
+    game: uri
+    files: [gb, gbc, zip]
+    extras: { core: pokedaisy }
