@@ -30,3 +30,22 @@ players:
   - retroarch: fceumm
   - retroarch: bnes
   - retroarch: quicknes
+
+  - name: slot.
+    app: fyi.slot.konkr/.PlayActivity
+    game: uri
+    files: [nes, fc, unf, unif, zip]
+
+  - name: slot. (FCEUmm)
+    id: nes.fyi.slot.konkr.fceumm
+    app: fyi.slot.konkr/.PlayActivity
+    game: uri
+    files: [nes, fc, unf, unif, zip]
+    extras: { core: fceumm }
+
+  - name: slot. (Nestopia)
+    id: nes.fyi.slot.konkr.nestopia
+    app: fyi.slot.konkr/.PlayActivity
+    game: uri
+    files: [nes, fc, unf, unif, zip]
+    extras: { core: nestopia }

@@ -22,3 +22,8 @@ players:
     files: [ws, wsc, pc2, 7z, zip]
 
   - retroarch: [mednafen_wswan, mesen2]
+
+  - name: slot.
+    app: fyi.slot.konkr/.PlayActivity
+    game: uri
+    files: [ws, wsc, zip]

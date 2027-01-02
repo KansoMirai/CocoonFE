@@ -33,3 +33,22 @@ players:
   - retroarch: genesis_plus_gx
   - retroarch: genesis_plus_gx_wide
   - retroarch: picodrive
+
+  - name: slot.
+    app: fyi.slot.konkr/.PlayActivity
+    game: uri
+    files: [md, gen, smd, bin, zip]
+
+  - name: slot. (Genesis Plus GX)
+    id: genesis.fyi.slot.konkr.genesis_plus_gx
+    app: fyi.slot.konkr/.PlayActivity
+    game: uri
+    files: [md, gen, smd, bin, zip]
+    extras: { core: genesis_plus_gx }
+
+  - name: slot. (PicoDrive)
+    id: genesis.fyi.slot.konkr.picodrive
+    app: fyi.slot.konkr/.PlayActivity
+    game: uri
+    files: [md, gen, smd, bin, zip]
+    extras: { core: picodrive }

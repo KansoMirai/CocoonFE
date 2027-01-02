@@ -27,3 +27,8 @@ players:
     flags: [clear-task, clear-top]
 
   - retroarch: [mame2003, mame2003_midway, mame2003_plus, mamearcade, mame2000, mame2010]
+
+  - name: slot.
+    app: fyi.slot.konkr/.PlayActivity
+    game: uri
+    files: [zip]

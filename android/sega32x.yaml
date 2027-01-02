@@ -14,3 +14,8 @@ scrape:
 
 players:
   - retroarch: picodrive
+
+  - name: slot.
+    app: fyi.slot.konkr/.PlayActivity
+    game: uri
+    files: [32x, zip]

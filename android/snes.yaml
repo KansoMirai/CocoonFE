@@ -50,3 +50,22 @@ players:
   - retroarch: mednafen_supafaust
   - retroarch: bsnes_mercury_balanced
   - retroarch: higan_sfc_balanced
+
+  - name: slot.
+    app: fyi.slot.konkr/.PlayActivity
+    game: uri
+    files: [sfc, smc, zip]
+
+  - name: slot. (Snes9x)
+    id: snes.fyi.slot.konkr.snes9x
+    app: fyi.slot.konkr/.PlayActivity
+    game: uri
+    files: [sfc, smc, zip]
+    extras: { core: snes9x }
+
+  - name: slot. (bsnes)
+    id: snes.fyi.slot.konkr.bsnes
+    app: fyi.slot.konkr/.PlayActivity
+    game: uri
+    files: [sfc, smc, zip]
+    extras: { core: bsnes }

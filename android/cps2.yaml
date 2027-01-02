@@ -21,3 +21,8 @@ players:
     files: [zip]
 
   - retroarch: [fbneo, fbalpha2012, fbalpha2012_cps2]
+
+  - name: slot.
+    app: fyi.slot.konkr/.PlayActivity
+    game: uri
+    files: [zip]

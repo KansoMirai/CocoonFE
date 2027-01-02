@@ -45,3 +45,29 @@ players:
     files: [bin, n64, ndd, u1, v64, z64, zip, 7z]
 
   - retroarch: [mupen64plus_next_gles3, mupen64plus_next_gles2, parallel_n64]
+
+  - name: slot.
+    app: fyi.slot.konkr/.PlayActivity
+    game: uri
+    files: [z64, n64, v64, ndd, zip]
+
+  - name: slot. (Mupen64Plus-Next)
+    id: n64.fyi.slot.konkr.mupen64plus_next
+    app: fyi.slot.konkr/.PlayActivity
+    game: uri
+    files: [z64, n64, v64, ndd, zip]
+    extras: { core: mupen64plus_next }
+
+  - name: slot. (ParaLLEl N64)
+    id: n64.fyi.slot.konkr.parallel_n64
+    app: fyi.slot.konkr/.PlayActivity
+    game: uri
+    files: [z64, n64, v64, ndd, zip]
+    extras: { core: parallel_n64 }
+
+  - name: slot. (Joey64)
+    id: n64.fyi.slot.konkr.joey64
+    app: fyi.slot.konkr/.PlayActivity
+    game: uri
+    files: [z64, n64, v64, ndd, zip]
+    extras: { core: joey64 }

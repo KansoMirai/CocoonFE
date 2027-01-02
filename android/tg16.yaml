@@ -20,3 +20,22 @@ players:
     files: [ccd, chd, cue, m3u, pce, sgx, toc]
 
   - retroarch: [mednafen_pce_fast, mednafen_pce, mesen2]
+
+  - name: slot.
+    app: fyi.slot.konkr/.PlayActivity
+    game: uri
+    files: [pce, sgx, zip]
+
+  - name: slot. (Beetle PCE Fast)
+    id: tg16.fyi.slot.konkr.mednafen_pce_fast
+    app: fyi.slot.konkr/.PlayActivity
+    game: uri
+    files: [pce, sgx, zip]
+    extras: { core: mednafen_pce_fast }
+
+  - name: slot. (Beetle PCE)
+    id: tg16.fyi.slot.konkr.mednafen_pce
+    app: fyi.slot.konkr/.PlayActivity
+    game: uri
+    files: [pce, sgx, zip]
+    extras: { core: mednafen_pce }
